@@ -1,7 +1,7 @@
 name: Android Build
 
 on:
-  push:
+    push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
@@ -9,12 +9,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Android-TV-launcher
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          path: Android-TV-launcher
 
       - name: Install Java 17
         run: |
@@ -22,4 +21,5 @@ jobs:
           sudo apt-get install -y openjdk-17-jdk
 
       - name: Build with Gradle
+        working-directory: Android-TV-launcher
         run: gradle assembleDebug
